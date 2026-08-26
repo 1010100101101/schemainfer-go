@@ -172,6 +172,7 @@ func InferFile(path string) (*schemaDoc, error) {
 
 func InferReader(r io.Reader) (*schemaDoc, error) {
 	scanner := bufio.NewScanner(r)
+	scanner.Buffer(make([]byte, 64*1024), 4*1024*1024)
 	var root *node
 	records := 0
 	lineNo := 0
